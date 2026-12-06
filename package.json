@@ -34,6 +34,7 @@
     "check:ci-image": "tsx scripts/check-ci-image.ts",
     "check:readme": "tsx scripts/check-readme-numbers.ts",
     "check:audit-exceptions": "tsx scripts/check-audit-exceptions.ts",
+    "alerts:untracked": "tsx scripts/list-untracked-alerts.ts",
     "check": "pnpm run typecheck && pnpm run lint:suite && pnpm run format:check && pnpm run check:known-issues && pnpm run check:agent-rules && pnpm run check:ci-image && pnpm run check:readme && pnpm run check:audit-exceptions"
   },
   "dependencies": {

@@ -33,7 +33,7 @@ Contexto longo degrada a qualidade; cada chat cuida de **uma missão** (uma GitH
 **Início de cada chat** (automático, e também quando o usuário disser "próxima missão"):
 
 1. Ler `docs/PROJECT_SESSION_SUMMARY.md`.
-2. Listar issues e PRs abertos (`gh issue list`, `gh pr list`).
+2. Listar issues e PRs abertos (`gh issue list`, `gh pr list`) e os alertas do Dependabot sem issue (`pnpm alerts:untracked`): as notificações por web e e-mail do GitHub só cobrem alerta critical ou high ([doc](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-notifications-for-dependabot-alerts)) e o `audit` do CI só reporta de high para cima, então nenhum outro canal nomeia um moderate e diz se ele tem issue. Alerta listado vira issue, ou entra numa existente pelo GHSA.
 3. Propor a missão de maior prioridade e confirmar com o usuário. Prioridade: bloqueio → segurança → visibilidade → dívida técnica (labels `priority: P0/P1/P2`). No empate, a issue de menor número, porque cada missão se apoia nas anteriores.
 
 **Fechamento** (automático): skill `/mission:close-mission` (plugin `mission`), a Definition of Done; o registro da missão vai no corpo do PR, e o resumo de sessão guarda só o estado e a próxima missão.
