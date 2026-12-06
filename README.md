@@ -130,6 +130,8 @@ Every pull request runs these jobs, and the `ci-passed` gate requires all of the
 | `integration`    | The template's Vitest suite (`pnpm test:int`) in production mode, after the migrations, with its own Postgres and secrets                                                                                 |
 | `e2e`            | Migrate, seed, build, start and test in the official Playwright container, with a new Postgres and secrets per job                                                                                        |
 
+The `audit` job reports only high and critical advisories, and GitHub notifies only for new critical and high Dependabot alerts. Open Dependabot alerts of any severity whose GHSA no open issue cites are listed by `pnpm alerts:untracked` (needs a `gh` login), run at the start of each mission. It stays out of CI because the alert list changes without a commit.
+
 When `e2e` fails, the HTML report is attached to the run as an artifact, and the server log is in the output of the test step. The report of the latest run on `main` that reached the tests is published at <https://brunoccalmeida.github.io/playwright-nextjs-e2e-ci/>.
 
 ### GitLab CI
