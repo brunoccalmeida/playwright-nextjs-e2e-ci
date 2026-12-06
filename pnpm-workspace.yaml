@@ -13,11 +13,13 @@ allowBuilds:
 # https://github.com/pnpm/pnpm.io/blob/main/docs/settings/cli.md#enginestrict
 engineStrict: true
 
-# monaco-editor pins dompurify exactly, so only an override reaches the patch
-# that fixes GHSA-cg2g-xh64-v4q7 and GHSA-mrv2-3pqr-j5jr. Remove it once a
-# monaco-editor release depends on >=3.4.17.
+# monaco-editor pins dompurify exactly (0.58.0 still pins 3.4.17), so only an
+# override reaches the fix for GHSA-hrxw-jjj6-2g2j, which ships only in the 3.5
+# line: DOMPurify 3.5.0 states there will be no further 3.4.x release. 3.5.1
+# fixes regressions of 3.5.0. Remove it once a monaco-editor release depends on
+# >=3.5.0.
 overrides:
-  dompurify: 3.4.17
+  dompurify: 3.5.1
 
 # Accepted risks. Each entry expires within 30 days and names its issue, as
 # scripts/check-audit-exceptions.ts enforces: on expiry, review the advisory and
