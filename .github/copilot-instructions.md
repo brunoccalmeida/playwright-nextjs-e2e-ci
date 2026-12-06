@@ -92,6 +92,7 @@ Ao reportar um erro: **erro observado**, **causa raiz**, **análise**, **soluç�
 
 - **Conventional Commits** (`feat`, `fix`, `refactor`, `test`, `docs`, `style`, `perf`, `build`, `ci`, `chore`; escopo opcional), commits atômicos.
 - Antes de commitar: `pnpm check` verde.
+- Em issue e PR ([doc](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls#issues-and-pull-requests)) e, como visto no histórico da `main`, em mensagem de commit, `#N` vira link para a issue ou o PR de número N: alerta do Dependabot se cita pelo GHSA ou como `alert N`, nunca `#N`.
 - **Nada vai direto para a `main`:** o agente commita e faz push em branch própria e abre o PR para a `main`.
 - **Um PR aberto por vez**; trabalho pronto espera em commit local até a fila esvaziar.
 - **Merge só pelo usuário** (skill `/mission:ship-pr`). Nunca `--admin` para furar proteção de branch.
