@@ -1,4 +1,5 @@
-// Sentinel for the rules the AI agents (Claude Code, GitHub Copilot) load.
+// Sentinel for the rules the AI agents (Claude Code, GitHub Copilot) load, and
+// for the session summary they read at the start of every chat.
 //
 // Always-loaded rules are paid in every request and a long file lowers
 // adherence to each rule, so together they stay under the official target of
@@ -14,6 +15,8 @@ const CLAUDE_RULES = '.claude/rules/'
 const COPILOT_RULES = '.github/instructions/'
 const COPILOT_SUFFIX = '.instructions.md'
 const SKILLS = '.claude/skills/'
+const SESSION_SUMMARY = 'docs/PROJECT_SESSION_SUMMARY.md'
+const MAX_SESSION_SUMMARY_CHARS = 8000
 // Limits of the Agent Skills format, which both tools read.
 const SKILL_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const MAX_SKILL_NAME = 64
@@ -104,6 +107,19 @@ for (const entry of readdirSync(new URL(SKILLS, root), { withFileTypes: true }))
   for (const version of pinnedVersions.filter((pinned) => text.includes(pinned))) {
     errors.push(`${path}: mentions the pinned version ${version}; read it from package.json.`)
   }
+}
+
+// The session summary is read at the start of every chat, so it is paid like
+// the always-loaded rules. Its rows are long table lines, which makes the line
+// count a poor measure: the cap is on characters. It holds the current state,
+// the queue and the next mission (#94); it grew to 900 lines once, while its
+// own header said the same, so the limit is enforced here and not left to the
+// header.
+const summary = read(SESSION_SUMMARY)
+if (summary.length > MAX_SESSION_SUMMARY_CHARS) {
+  errors.push(
+    `${SESSION_SUMMARY} has ${String(summary.length)} characters (limit: ${String(MAX_SESSION_SUMMARY_CHARS)}); keep only the current state, the queue and the next mission: drop rows that are done or that a rule, the code or the README already holds.`,
+  )
 }
 
 if (errors.length > 0) {

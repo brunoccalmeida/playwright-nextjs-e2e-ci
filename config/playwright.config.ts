@@ -72,7 +72,8 @@ export default defineConfig({
     },
   ],
   // The production build, never `pnpm dev`: dev marks the migrated database as
-  // dev, and it hid a failure that only the build shows (see the session log).
+  // dev, and it hid a failure that only the build shows (docs/SESSION_HISTORY.md,
+  // "Missão 2 (#3)").
   webServer: {
     command: 'pnpm start',
     cwd: '..',
