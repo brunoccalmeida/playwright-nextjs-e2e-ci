@@ -20,8 +20,16 @@ engineStrict: true
 # >=3.5.0.
 # https://github.com/cure53/DOMPurify/releases/tag/3.5.0
 # https://github.com/cure53/DOMPurify/releases/tag/3.5.1
+#
+# @tailwindcss/typography (0.5.20 is the latest) pins postcss-selector-parser
+# exactly to 6.0.10, inside the range of GHSA-rj75-hqrm-r3gf (< 6.1.5). The
+# override stays on the 6.x line the plugin was written for, at its latest patch,
+# and only for that parent. Remove it once a typography release depends on
+# >=6.1.5 (upstream PR tailwindlabs/tailwindcss-typography#431).
+# https://github.com/advisories/GHSA-rj75-hqrm-r3gf
 overrides:
   dompurify: 3.5.1
+  '@tailwindcss/typography>postcss-selector-parser': 6.1.6
 
 # Accepted risks. Each entry expires within 30 days and names its issue, as
 # scripts/check-audit-exceptions.ts enforces: on expiry, review the advisory and
