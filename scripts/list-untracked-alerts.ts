@@ -64,9 +64,14 @@ if (untracked.length === 0) {
   console.log(
     `${String(untracked.length)} of ${String(alerts.length)} open Dependabot alert(s) have no open issue:`,
   )
+  // "alert N", never "#N": GitHub autolinks #N to the issue or PR with that
+  // number in issues and PRs
+  // (https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls#issues-and-pull-requests)
+  // and, as seen in 1ff8007, in commit messages. Alert numbers are a separate
+  // sequence, so a quoted output line would point to an unrelated item (#91).
   for (const alert of untracked) {
     console.log(
-      `  #${String(alert.number)} ${alert.severity} ${alert.name} (${alert.scope ?? 'unknown scope'}) ${alert.ghsa} ${alert.url}`,
+      `  alert ${String(alert.number)} ${alert.severity} ${alert.name} (${alert.scope ?? 'unknown scope'}) ${alert.ghsa} ${alert.url}`,
     )
   }
   process.exitCode = 1
