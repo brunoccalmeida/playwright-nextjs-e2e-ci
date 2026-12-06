@@ -1,8 +1,10 @@
 // Lists open Dependabot alerts that no open issue tracks.
 //
-// GitHub notifies by web and email only for new critical and high alerts, and
-// the audit job reports only high and above, so a moderate or low alert can
-// stay open with nothing surfacing it (#88). This runs at the start of each
+// GitHub notifies by web and email only for new critical and high alerts
+// (https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-notifications-for-dependabot-alerts),
+// and the audit job prints only high and above
+// (https://github.com/pnpm/pnpm.io/blob/main/versioned_docs/version-11.x/cli/audit.md),
+// so a moderate or low alert can stay open with nothing naming it (#88). This runs at the start of each
 // mission, next to `gh issue list`; it is not part of `pnpm check` or CI,
 // because the alert list changes without any commit and must not fail an
 // unrelated PR.
