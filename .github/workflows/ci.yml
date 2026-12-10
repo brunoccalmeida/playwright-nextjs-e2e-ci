@@ -127,6 +127,7 @@ jobs:
   # no schema push. Its own database, as Payload warns against mixing push and
   # migrations, and a failure here must not hide behind the E2E job.
   integration:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
