@@ -22,7 +22,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -127,7 +127,6 @@ jobs:
   # no schema push. Its own database, as Payload warns against mixing push and
   # migrations, and a failure here must not hide behind the E2E job.
   integration:
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
