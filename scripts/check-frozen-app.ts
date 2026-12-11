@@ -70,8 +70,11 @@ for (const [path, status] of changes) {
     const inApp = appFolders.some((folder) => path.startsWith(folder))
     const allowed = allowedAdditions.some((folder) => path.startsWith(folder))
     if (inApp && !allowed) problems.push(`  added to the app: ${path}`)
+  } else if (status === 'D') {
+    // The list allows edits, never removal: a deleted template spec is a rewrite too
+    problems.push(`  deleted template file: ${path}`)
   } else if (!(path in allowedChanges)) {
-    problems.push(`  ${status === 'D' ? 'deleted' : 'changed'} template file: ${path}`)
+    problems.push(`  changed template file: ${path}`)
   }
 }
 for (const path of Object.keys(allowedChanges)) {

@@ -25,8 +25,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Full history: check:frozen-app compares the tree with the first
-          # commit, which the default depth of 1 does not fetch
+          # Full history: check:frozen-app runs git diff against the first
+          # commit, and the default fetch-depth of 1 fetches only the commit
+          # that triggered the run. "ref" could check out that commit, but
+          # into a second directory, so the script would compare folders
+          # instead of using git diff. Source, the v7 README:
+          # https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/README.md
           fetch-depth: 0
 
       # Reads the exact version from "packageManager" in package.json.
