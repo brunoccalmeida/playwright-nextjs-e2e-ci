@@ -10,13 +10,14 @@ This is a personal portfolio project, not client work.
 
 ## At a Glance
 
-| What                    | Result                                                   | Evidence                                                                                                                                                                                                                            |
-| ----------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tests on `main`         | 66, all as expected                                      | [HTML report](https://brunoccalmeida.github.io/playwright-nextjs-e2e-ci/) (latest run on `main`)                                                                                                                                    |
-| Pipeline                | 6 jobs behind one required `ci-passed` gate, 3m 11s      | [Run at `3db055c`](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/actions/runs/45518041628), [workflow](.github/workflows/ci.yml), [ruleset](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/rules/26807974) |
-| Known issues in the app | 9 with a test asserting the correct behavior, 1 without  | [Known issues](docs/KNOWN_ISSUES.md)                                                                                                                                                                                                |
-| Second CI platform      | The same `e2e` job on GitLab.com, 62 of 62 at `6636fd0`  | [Job log](https://gitlab.com/brunoccalmeida1/playwright-nextjs-e2e-ci/-/jobs/17849067385), [green pipeline](https://gitlab.com/brunoccalmeida1/playwright-nextjs-e2e-ci/-/pipelines/3043123721), [`.gitlab-ci.yml`](.gitlab-ci.yml) |
-| Stack                   | Playwright 1.65, Next.js 16.4, Payload 3.93, Postgres 18 | [`package.json`](package.json), [`compose.yaml`](compose.yaml)                                                                                                                                                                      |
+| What                    | Result                                                                    | Evidence                                                                                                                                                                                                                            |
+| ----------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tests on `main`         | 66, all as expected                                                       | [HTML report](https://brunoccalmeida.github.io/playwright-nextjs-e2e-ci/) (latest run on `main`)                                                                                                                                    |
+| Pipeline                | 6 jobs behind one required `ci-passed` gate, 3m 11s                       | [Run at `3db055c`](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/actions/runs/45518041628), [workflow](.github/workflows/ci.yml), [ruleset](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/rules/26807974) |
+| Known issues in the app | 9 with a test asserting the correct behavior, 1 without                   | [Known issues](docs/KNOWN_ISSUES.md)                                                                                                                                                                                                |
+| Second CI platform      | The same `e2e` job on GitLab.com, 62 of 62 at `6636fd0`                   | [Job log](https://gitlab.com/brunoccalmeida1/playwright-nextjs-e2e-ci/-/jobs/17849067385), [green pipeline](https://gitlab.com/brunoccalmeida1/playwright-nextjs-e2e-ci/-/pipelines/3043123721), [`.gitlab-ci.yml`](.gitlab-ci.yml) |
+| Stack                   | Playwright 1.65, Next.js 16.4, Payload 3.93, Postgres 18                  | [`package.json`](package.json), [`compose.yaml`](compose.yaml)                                                                                                                                                                      |
+| Built with              | Claude Code, an AI coding agent, under written rules and the same CI gate | [Rules](.github/copilot-instructions.md), [how the agent works here](#how-this-was-built)                                                                                                                                           |
 
 **About "66 green":** the 9 known issue tests use `test.fail()`, so the report counts them as passed while the issue exists. If one gets fixed, its test starts failing and asks for the marker to be removed.
 
@@ -115,8 +116,6 @@ The suite logs in with `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD`. A `.env` crea
 
 Defects found in the app are listed in [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md).
 
-An experiment with Playwright Test Agents, including where they conflict with these rules, is in [`docs/PLAYWRIGHT_AGENTS_EXPERIMENT.md`](docs/PLAYWRIGHT_AGENTS_EXPERIMENT.md).
-
 ## Continuous integration
 
 Every pull request runs these jobs, and the `ci-passed` gate requires all of them:
@@ -139,6 +138,17 @@ When `e2e` fails, the HTML report is attached to the run as an artifact, and the
 The `e2e` job also runs on GitLab.com, from [`.gitlab-ci.yml`](.gitlab-ci.yml): same Playwright image, a Postgres service and the same migrate, seed, build and test sequence, on a Free-tier hosted runner. The container setup differs: it runs as root, without the `--init` and `--ipc=host` flags. GitHub stays the source of truth and runs every other gate. The [GitLab mirror](https://gitlab.com/brunoccalmeida1/playwright-nextjs-e2e-ci) is updated by hand, so the proof is one pipeline at one commit, not a live status: [green pipeline at `6636fd0`](https://gitlab.com/brunoccalmeida1/playwright-nextjs-e2e-ci/-/pipelines/3043123721), and a [deliberately failing one](https://gitlab.com/brunoccalmeida1/playwright-nextjs-e2e-ci/-/pipelines/3043130956) that shows the job going red and keeping the report as an artifact.
 
 ![GitLab pipeline 3043123721: e2e job passed](docs/images/pipeline-gitlab.png)
+
+## How this was built
+
+The suite, its helpers and the CI were built with Claude Code, an AI coding agent, one GitHub issue per session, under written project rules. That is why the commits carry a `Co-authored-by: Claude` trailer and the pull requests end with "Generated with Claude Code". The agent gets no shortcut past what a human change would face:
+
+- **Written rules.** [`.github/copilot-instructions.md`](.github/copilot-instructions.md) (in Portuguese) holds the project rules, loaded in every session through [`CLAUDE.md`](CLAUDE.md). [`REVIEW.md`](REVIEW.md) adds the review checks specific to this project.
+- **Every test seen failing.** No test counts until it was seen failing, before its support code existed or by mutation, and the commit records how (see "Tests that can be trusted" above).
+- **The same CI gate.** The [ruleset](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/rules/26807974) requires a pull request and the `ci-passed` check, with no bypass actors. The agent's [settings](.claude/settings.json) also deny force pushes, pushes to `main` and `gh pr merge --admin`.
+- **A human merges.** The rules leave every merge to the repository owner: the agent opens the pull request and stops there.
+- **An independent reviewer per mission.** Before each pull request, a separate reviewer agent from the [`mission` plugin](https://github.com/brunoccalmeida/automation-template/blob/main/plugins/mission/README.md) reads the diff against its issue. Its findings, and what was done about each, are in the pull request body, as in [#111](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/pull/111).
+- **Where agents fall short.** An experiment with Playwright Test Agents, including where they conflict with these rules, is in [`docs/PLAYWRIGHT_AGENTS_EXPERIMENT.md`](docs/PLAYWRIGHT_AGENTS_EXPERIMENT.md): without the rules, the healer hid a real bug behind `test.fixme()`.
 
 ## Template documentation
 
