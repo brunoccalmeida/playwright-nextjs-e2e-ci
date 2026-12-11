@@ -107,13 +107,20 @@ test.describe('theme selector', () => {
   // aria-hidden cannot be reached while the popup is open
   test('Tab does not leave the open popup', async ({ page }) => {
     await page.keyboard.press('ArrowDown')
-    const auto = page.getByRole('option', { name: 'Auto' })
-    await expect(auto).toBeFocused()
+    await expect(page.getByRole('option', { name: 'Auto' })).toBeFocused()
 
     await page.keyboard.press('Tab')
+    // No wait between the keys, unlike above: Tab moves no focus to wait for
+    await page.keyboard.press('ArrowDown')
 
-    await expect(page.getByRole('listbox')).toBeVisible()
-    await expect(auto).toBeFocused()
+    // The open state right after Tab is the state before it, so asserting it
+    // there passes before Tab is handled. Keys are handled in order: once
+    // Light has the focus, Tab was handled too, and only then is the open
+    // state evidence. aria-expanded, not the listbox: a closing popup stays
+    // visible, and still moves the focus to Light, until its exit animation
+    // ends, while aria-expanded turns false as soon as it starts closing.
+    await expect(page.getByRole('option', { name: 'Light' })).toBeFocused()
+    await expect(combobox).toHaveAttribute('aria-expanded', 'true')
   })
 
   test('Escape closes without changing the value and returns focus', async ({ page }) => {
