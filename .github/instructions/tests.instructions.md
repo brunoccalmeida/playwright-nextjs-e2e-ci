@@ -15,8 +15,9 @@ applyTo: 'tests/**,config/playwright.config.ts,docs/KNOWN_ISSUES.md'
 
 ## Espere o resultado da ação
 
-| Contexto             | Armadilha                                                         | Como esperar corretamente                                                           |
-| -------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Asserção na UI       | `expect(await loc.textContent()).toBe(x)` lê uma vez, cedo demais | Asserção web-first: `await expect(loc).toHaveText(x)` (tenta até o timeout)         |
-| Navegação em SPA     | A URL muda antes de o conteúdo renderizar                         | Esperar um elemento do destino, não só `toHaveURL`                                  |
-| Ação que dispara API | A UI otimista aparece antes de a resposta chegar                  | `page.waitForResponse` registrado **antes** da ação, ou asserção no resultado final |
+| Contexto               | Armadilha                                                                                 | Como esperar corretamente                                                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Asserção na UI         | `expect(await loc.textContent()).toBe(x)` lê uma vez, cedo demais                         | Asserção web-first: `await expect(loc).toHaveText(x)` (tenta até o timeout)                                                                                   |
+| Navegação em SPA       | A URL muda antes de o conteúdo renderizar                                                 | Esperar um elemento do destino, não só `toHaveURL`                                                                                                            |
+| Ação que dispara API   | A UI otimista aparece antes de a resposta chegar                                          | `page.waitForResponse` registrado **antes** da ação, ou asserção no resultado final                                                                           |
+| Ação que não muda nada | O estado logo após a ação é o de antes dela: a asserção passa antes de a ação ser tratada | Seguir com uma ação cujo efeito só aparece depois da primeira, e afirmar um sinal que não seja transitório (um popup em animação de saída ainda trata teclas) |
