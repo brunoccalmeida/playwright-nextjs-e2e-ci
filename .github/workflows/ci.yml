@@ -25,6 +25,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Full history: check:frozen-app compares the tree with the first
+          # commit, which the default depth of 1 does not fetch
+          fetch-depth: 0
 
       # Reads the exact version from "packageManager" in package.json.
       # Before setup-node, whose pnpm cache needs the pnpm binary.
