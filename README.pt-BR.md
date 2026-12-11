@@ -143,10 +143,10 @@ O job `e2e` também roda no GitLab.com, a partir do [`.gitlab-ci.yml`](.gitlab-c
 
 ## Como isto foi feito
 
-A suíte, os helpers e o CI foram feitos com o Claude Code, um agente de IA para programação, uma issue do GitHub por sessão, sob regras escritas do projeto. Por isso os commits levam o trailer `Co-authored-by: Claude` e os pull requests terminam com "Generated with Claude Code". O agente não tem atalho que uma mudança feita por uma pessoa não teria:
+A suíte, os helpers e o CI foram feitos com o Claude Code, um agente de IA para programação, uma issue do GitHub por sessão, sob regras escritas do projeto. Por isso os [commits](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/commits/main) dele levam o trailer `Co-authored-by: Claude` e os pull requests terminam com "Generated with Claude Code". O agente não tem atalho que uma mudança feita por uma pessoa não teria:
 
 - **Regras escritas.** [`.github/copilot-instructions.md`](.github/copilot-instructions.md) guarda as regras do projeto, carregadas em toda sessão pelo [`CLAUDE.md`](CLAUDE.md). O [`REVIEW.md`](REVIEW.md) acrescenta as revisões específicas deste projeto.
-- **Todo teste visto falhando.** Nenhum teste conta antes de ser visto falhando, antes de o código de suporte existir ou por mutação, e o commit registra como (ver "Testes em que se pode confiar" acima).
+- **Todo teste visto falhando.** Nenhum teste conta antes de ser visto falhando, antes de o código de suporte existir ou por mutação, e o commit registra como (ver "Testes em que se pode confiar" em [Como isto atende a um briefing de cliente](#como-isto-atende-a-um-briefing-de-cliente)).
 - **O mesmo gate de CI.** O [ruleset](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/rules/26807974) exige pull request e o check `ci-passed`, sem ninguém autorizado a contorná-lo. As [configurações](.claude/settings.json) do agente também negam force push, push para a `main` e `gh pr merge --admin`.
 - **Uma pessoa faz o merge.** As regras deixam todo merge com o dono do repositório: o agente abre o pull request e para ali.
 - **Um revisor independente por missão.** Antes de cada pull request, um agente revisor separado, do [plugin `mission`](https://github.com/brunoccalmeida/automation-template/blob/main/plugins/mission/README.md) (em inglês), lê o diff contra a issue. Os achados dele, e o que foi feito com cada um, ficam no corpo do pull request, como no [#111](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/pull/111).

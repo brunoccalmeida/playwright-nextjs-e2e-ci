@@ -141,10 +141,10 @@ The `e2e` job also runs on GitLab.com, from [`.gitlab-ci.yml`](.gitlab-ci.yml): 
 
 ## How this was built
 
-The suite, its helpers and the CI were built with Claude Code, an AI coding agent, one GitHub issue per session, under written project rules. That is why the commits carry a `Co-authored-by: Claude` trailer and the pull requests end with "Generated with Claude Code". The agent gets no shortcut past what a human change would face:
+The suite, its helpers and the CI were built with Claude Code, an AI coding agent, one GitHub issue per session, under written project rules. That is why its [commits](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/commits/main) carry a `Co-authored-by: Claude` trailer and the pull requests end with "Generated with Claude Code". The agent gets no shortcut past what a human change would face:
 
 - **Written rules.** [`.github/copilot-instructions.md`](.github/copilot-instructions.md) (in Portuguese) holds the project rules, loaded in every session through [`CLAUDE.md`](CLAUDE.md). [`REVIEW.md`](REVIEW.md) adds the review checks specific to this project.
-- **Every test seen failing.** No test counts until it was seen failing, before its support code existed or by mutation, and the commit records how (see "Tests that can be trusted" above).
+- **Every test seen failing.** No test counts until it was seen failing, before its support code existed or by mutation, and the commit records how (see "Tests that can be trusted" in [How this maps to a client brief](#how-this-maps-to-a-client-brief)).
 - **The same CI gate.** The [ruleset](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/rules/26807974) requires a pull request and the `ci-passed` check, with no bypass actors. The agent's [settings](.claude/settings.json) also deny force pushes, pushes to `main` and `gh pr merge --admin`.
 - **A human merges.** The rules leave every merge to the repository owner: the agent opens the pull request and stops there.
 - **An independent reviewer per mission.** Before each pull request, a separate reviewer agent from the [`mission` plugin](https://github.com/brunoccalmeida/automation-template/blob/main/plugins/mission/README.md) reads the diff against its issue. Its findings, and what was done about each, are in the pull request body, as in [#111](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/pull/111).
