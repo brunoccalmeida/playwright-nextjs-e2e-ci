@@ -1,8 +1,10 @@
 # An install fails on any dependency with an unreviewed build script
 # (strictDepBuilds). Approve only packages that run one, and only the reviewed
-# versions: a name-only entry would also approve the scripts of every future
-# release, a compromised one included. A new esbuild version then fails with
-# ERR_PNPM_IGNORED_BUILDS until its install.js is read and the version added.
+# versions: a name-only entry has no version condition (`esbuild: true`
+# approved both installed versions), so a later release, a compromised one
+# included, would run its script unreviewed. With versions, the install failed
+# with ERR_PNPM_IGNORED_BUILDS for an esbuild version left out (#129), so a new
+# one waits until its install.js is read and the version is added.
 # sharp and unrs-resolver ship prebuilt bindings and run no install script.
 # https://github.com/pnpm/pnpm.io/blob/main/versioned_docs/version-11.x/settings/build.md
 allowBuilds:
