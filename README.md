@@ -72,7 +72,7 @@ All are in the generated app or its Payload dependency, and each one links to it
 - **Browsers:** Chromium only. The `mobile` project emulates a Pixel 7 on Chromium at 375x812; there is no Firefox, WebKit or real-device run.
 - **Test types:** no load, visual regression or security testing of the app.
 - **Accessibility:** automated scans and keyboard paths, not an audit with assistive technology.
-- **The application:** no existing file under `src/` changed since the first commit ([comparison](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/compare/f0154df...6dc73c9)), and only [generated migrations](src/migrations) were added. Commit [`51c76a2`](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/commit/51c76a2) updated `next` and `sharp` for security fixes and corrected one template spec.
+- **The application:** no existing file under `src/` changed since the first commit ([comparison](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/compare/f0154df...6dc73c9)), and only [generated migrations](src/migrations) were added. `pnpm check` fails on any other change to a template file ([`scripts/check-frozen-app.ts`](scripts/check-frozen-app.ts)). Commit [`51c76a2`](https://github.com/brunoccalmeida/playwright-nextjs-e2e-ci/commit/51c76a2) updated `next` and `sharp` for security fixes and corrected one template spec.
 - **GitLab:** the mirror is updated by hand and runs only the `e2e` job.
 
 ## Run locally

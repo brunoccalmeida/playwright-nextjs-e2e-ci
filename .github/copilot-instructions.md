@@ -8,7 +8,7 @@ Regras que valem em todo chat, compartilhadas entre Claude Code (`CLAUDE.md` imp
 
 Suíte Playwright + TypeScript para um app Next.js / Payload CMS (template oficial `website`), com CI e Postgres descartável. O app roda **local e isolado**, com banco novo por job.
 
-**O código do app é congelado:** o 1º commit é o app gerado, intacto, e o código da aplicação mostra diff vazio contra ele; só `package.json`, o lockfile e o `.gitignore` podem divergir. Bug encontrado vai para `docs/KNOWN_ISSUES.md`. Exceção: infraestrutura de execução (migrations, script de seed), registrada com o porquê. Os specs, helpers e testes de integração gerados pelo template não são reescritos e ficam fora do lint da suíte.
+**O código do app é congelado:** o 1º commit é o app gerado, intacto, e nenhum arquivo dele muda e nada é adicionado a `src/` ou `public/`. Bug encontrado vai para `docs/KNOWN_ISSUES.md`. As exceções, cada uma com o porquê, ficam só em `scripts/check-frozen-app.ts`, que o `pnpm check` roda; nova exceção entra lá, com o motivo. Os specs, helpers e testes de integração gerados pelo template não são reescritos e ficam fora do lint da suíte.
 
 ## Regra de ouro: todo teste foi visto falhando
 
