@@ -110,6 +110,7 @@ test.describe('theme selector', () => {
     await expect(page.getByRole('option', { name: 'Auto' })).toBeFocused()
 
     await page.keyboard.press('Tab')
+    // No wait between the keys, unlike above: Tab moves no focus to wait for
     await page.keyboard.press('ArrowDown')
 
     // The open state right after Tab is the state before it, so asserting it
